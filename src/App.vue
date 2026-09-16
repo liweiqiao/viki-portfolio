@@ -5,6 +5,7 @@
     <HeroSection />
     <AboutSection />
     <WorksSection />
+    <ThoughtsSection />
     <ContactSection />
   </main>
 
@@ -16,6 +17,7 @@ import SiteNav from './components/SiteNav.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'
 import WorksSection from './components/WorksSection.vue'
+import ThoughtsSection from './components/ThoughtsSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { useReveal } from './composables/useReveal.js'

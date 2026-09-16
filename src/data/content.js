@@ -45,6 +45,7 @@ export const site = {
   nav: [
     { label: '关于我', href: '#about' },
     { label: '作品', href: '#works' },
+    { label: '感悟', href: '#thoughts' },
     { label: '联系', href: '#contact' }
   ],
 
@@ -352,6 +353,48 @@ export const site = {
         }
       ]
     }
+  },
+
+  // ---------- 个人感悟（小红书笔记） ----------
+  thoughts: {
+    eyebrow: '个人感悟',
+    title: '偶尔也写点个人感悟',
+    note: '关于育儿、关于女性……当妈以后，我开始有了更多反思。',
+    glyph: '悟',
+    // lead 是笔记封面那句话，标题正文话题都照搬原笔记，没改字；
+    // 赞/收藏是抓取当天的快照，会随时间变化
+    items: [
+      {
+        id: 't1',
+        platform: '小红书',
+        tone: 'blush',
+        lead: '全网都在骂她',
+        title: '孩子的情绪，有多少是家长在加戏？',
+        excerpt:
+          '全网都在骂那个举报沈奕斐的妈妈，我也跟着骂了。但是骂完之后我又忍不住陷入反思，我发现原来我跟这位妈妈也很多相似的地方……这篇文章，是我对自己最诚实的一次反思。',
+        tags: ['育儿反思', '自我觉察', '妈妈的心声'],
+        date: '2026-05-23',
+        figures: '11 图',
+        like: '2,770',
+        saved: '921',
+        href: 'https://www.xiaohongshu.com/discovery/item/6a1198150000000007020c01?source=webshare&xhsshare=pc_web&xsec_token=ABkISyWiHqFRvmwZYzWJaMKPrFgYrU9PjjS8T4UPqfEh4=&xsec_source=pc_share'
+      },
+      {
+        id: 't2',
+        platform: '小红书',
+        tone: 'mint',
+        lead: '一条新闻\n和一边倒的评论',
+        title: '辅导作业发火后，我才看懂这件事',
+        excerpt:
+          '辅导作业发火，几乎是每个妈妈的日常。今天看到一条新闻——一个妈妈罚孩子一次性吃完 30 袋魔芋爽，评论区都在骂。但我骂不出口，因为我也曾在某个晚上，清零了女儿攒了很久的 3000 多积分。',
+        tags: ['亲子沟通', '情绪管理', '辅导作业太难了'],
+        date: '2026-08-04',
+        figures: '15 图',
+        like: '209',
+        saved: '55',
+        href: 'https://www.xiaohongshu.com/discovery/item/6a7205c00000000028008858?source=webshare&xhsshare=pc_web&xsec_token=ABkExZb4y2AQimL6xkODU2-RjOZ_efJWIH1RzvwoMilaE=&xsec_source=pc_share'
+      }
+    ]
   },
 
   contact: {
