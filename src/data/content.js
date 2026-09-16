@@ -19,7 +19,6 @@ import w04 from '../assets/works/internet/w04.webp'
 import w05 from '../assets/works/internet/w05.webp'
 import w06 from '../assets/works/internet/w06.webp'
 import w07 from '../assets/works/internet/w07.webp'
-import w08 from '../assets/works/internet/w08.webp'
 import w09 from '../assets/works/internet/w09.webp'
 import w10 from '../assets/works/internet/w10.webp'
 import w11 from '../assets/works/internet/w11.webp'
@@ -46,46 +45,20 @@ export const site = {
   nav: [
     { label: '关于我', href: '#about' },
     { label: '作品', href: '#works' },
-    { label: '能帮上什么', href: '#services' },
     { label: '联系', href: '#contact' }
   ],
 
   hero: {
     eyebrow: '文案 · 脚本 · 视频剪辑',
-    // 标题拆成两行，第二行做荧光笔涂抹
-    headlineTop: '写了十年文案',
-    headlineHighlight: '还在写',
-    lede: '汉语言文学科班出身，做内容十年。给品牌写过双微，给政府写过汇报材料和宣传片脚本，剪辑和平面也能自己上手。你把要说的交给我，我负责把它写成有人愿意读完的样子。',
+    // 大标题一行到底，末三字做荧光笔涂抹
+    headlineLead: '李伟桥的',
+    headlineHighlight: '写字台',
     primaryCta: { label: '看看作品', href: '#works' },
-    secondaryCta: { label: '聊聊合作', href: '#contact' },
-    reassure: '长期接受文案、脚本与内容策划合作',
-    platformsLabel: '做过这些',
-    platforms: ['品牌双微', '政务宣导', '宣传片脚本', '新媒体运营']
+    secondaryCta: { label: '聊聊合作', href: '#contact' }
   },
 
   about: {
-    eyebrow: '关于我',
-    title: '写字这件事，\n我干了十年',
-    paragraphs: [
-      '我叫李伟桥，湘潭大学汉语言文学专业，做内容十年了。',
-      '前几年在品牌和平台那边：给绿箭、益达、高露洁、美赞臣、佳能这些牌子写双微，也在「广州潮生活 V」做编辑，看着它从 50 万粉丝长到 110 万。',
-      '后来转到政务和公益方向：为政府及事业单位做全案宣导，写汇报材料、品牌手册、海报文案，也写领导讲话稿、主持稿和宣传片脚本。有几篇新闻稿被学习强国、党媒等平台收录，单篇最高阅读量 82 万。',
-      '中间还做过一段自由撰稿，给广告公司供双微文案，帮情感号做来信整理和原创润色。写字之外，我会剪片、能改图、做 H5，这两年也把 AI 工具用进了日常工作流。'
-    ],
     tags: ['品牌双微', '政务宣导', '宣传片脚本', '新媒体运营', '视频剪辑', 'AIGC 应用'],
-    // 两张便签卡：颜色由 DESIGN.md 的糖果色承担，一排不并排第三张
-    notes: [
-      {
-        tone: 'mint',
-        title: '我在意的',
-        items: ['少用行话和套话', '文案要对结果负责', '交稿时间和质量一样重要']
-      },
-      {
-        tone: 'teal',
-        title: '我在做的',
-        items: ['品牌与政务双线文案', '宣传片脚本与后期剪辑', '用 AI 工具给自己提效']
-      }
-    ],
     stats: [
       { value: '10', label: '年内容创作经验' },
       { value: '110万', label: '头部大号编辑经历' },
@@ -94,10 +67,6 @@ export const site = {
   },
 
   works: {
-    eyebrow: '作品',
-    title: '写过的字，\n都摊在桌上了',
-    lede: '两个作品集拆成了单篇，一篇一张卡；下面还有三条片子。想扫原码看完整版，点每组的二维码就行。',
-
     // ---------- 两大作品集 ----------
     collections: [
       {
@@ -105,36 +74,12 @@ export const site = {
         index: '01',
         label: '互联网文案作品集',
         meta: '品牌双微 · 商业推广 · 内容栏目',
-        desc: '12 篇公众号 + 3 篇今日头条，涵盖腕表、服饰、3C、快消与母婴品类。写的是有人愿意点开、也愿意读完的那种商业文案。',
+        desc: '推广文案涵盖腕表、服饰、3C、快消与母婴等品类，你想要的风格，我能尽快适应。',
         tags: ['双微文案', '话题创意', '商业推广'],
         qr: qrInternet,
         href: 'https://v.xiumius.cn/board/v5/3Pchj/231423583',
         platform: '公众号 / 今日头条',
         items: [
-          {
-            id: 'w01',
-            title: '是时候重新认识她了',
-            tag: '品牌广告',
-            from: '微信公众号',
-            href: 'https://mp.weixin.qq.com/s/3ereuBN5EHqOxEmUCi7nlQ',
-            cover: w01
-          },
-          {
-            id: 'w02',
-            title: '爱的密码，只有你能为我解开',
-            tag: '腕表 · 瑞士美度表',
-            from: '微信公众号',
-            href: 'https://mp.weixin.qq.com/s/Tah4ALCen7FxPpHWxkwXUw',
-            cover: w02
-          },
-          {
-            id: 'w03',
-            title: 'KEEP·INNOVATE｜CARSYDA 19ss 形象大片',
-            tag: '服饰品牌',
-            from: '微信公众号',
-            href: 'https://mp.weixin.qq.com/s/PprzzzaSI5SRI1NeZ3RKPg',
-            cover: w03
-          },
           {
             id: 'w04',
             title: '一出好戏',
@@ -160,20 +105,36 @@ export const site = {
             cover: w06
           },
           {
+            id: 'w01',
+            title: '是时候重新认识她了',
+            tag: '品牌广告',
+            from: '微信公众号',
+            href: 'https://mp.weixin.qq.com/s/3ereuBN5EHqOxEmUCi7nlQ',
+            cover: w01
+          },
+          {
+            id: 'w02',
+            title: '爱的密码，只有你能为我解开',
+            tag: '腕表 · 瑞士美度表',
+            from: '微信公众号',
+            href: 'https://mp.weixin.qq.com/s/Tah4ALCen7FxPpHWxkwXUw',
+            cover: w02
+          },
+          {
+            id: 'w03',
+            title: 'KEEP·INNOVATE｜CARSYDA 19ss 形象大片',
+            tag: '服饰品牌',
+            from: '微信公众号',
+            href: 'https://mp.weixin.qq.com/s/PprzzzaSI5SRI1NeZ3RKPg',
+            cover: w03
+          },
+          {
             id: 'w07',
             title: '佳镜头｜林间「捕手」RF100-500mm 镜头申请出列',
             tag: '佳能 · 3C 数码',
             from: '微信公众号',
             href: 'https://mp.weixin.qq.com/s/STARaaAU9bD8pkGbGUoPmw',
             cover: w07
-          },
-          {
-            id: 'w08',
-            title: '工位频繁传出惨叫，原因竟然是？',
-            tag: '品牌广告',
-            from: '微信公众号',
-            href: 'https://mp.weixin.qq.com/s/f-UmMoEWoWiXDooIcAjIpQ',
-            cover: w08
           },
           {
             id: 'w09',
@@ -239,7 +200,7 @@ export const site = {
         index: '02',
         label: '政府项目文案作品集',
         meta: '政务宣导 · 新闻稿 · 致辞与脚本',
-        desc: '为清城区心辅站等事业单位做的全案宣导：人物专访、新闻通稿、领导致辞、宣传片解说。涉未成年人心理服务，落笔要准，也要有温度。',
+        desc: '人物专访、新闻通稿、领导致辞、宣传片解说。涉未成年人心理服务，落笔要准，也要有温度。',
         tags: ['人物专访', '新闻通稿', '领导致辞'],
         qr: qrGovernment,
         href: 'https://qr61.cn/onT7cz/qwmafO4',
@@ -362,8 +323,8 @@ export const site = {
     // ---------- 视频作品 ----------
     videos: {
       eyebrow: '视频作品',
-      title: '三条片子，脚本到成片自己走完',
-      note: '脚本、拍摄跟场、后期剪辑都是自己走完的。点封面直接播，不用跳出去。',
+      title: '从脚本到成片，全流程handle。',
+      note: '脚本、拍摄、剪辑，虽然目前还不算多专业，但已经能够跟完全流程。',
       slots: [
         {
           id: 'v1',
@@ -391,36 +352,6 @@ export const site = {
         }
       ]
     }
-  },
-
-  services: {
-    eyebrow: '能帮上什么',
-    title: '这三件事，我做了十年',
-    lede: '品牌、政务、新媒体三个方向的内容需求，都可以直接找我。',
-    // 三张便签卡，颜色各不相同且彼此留出奶油色间隔
-    items: [
-      {
-        tone: 'mint',
-        index: '01',
-        title: '品牌与新媒体文案',
-        desc: '双微日常运营、话题创意、商业推广稿与产品文案，做过快消、母婴、服装多个品类。',
-        points: ['双微运营', '话题创意', '商业稿件']
-      },
-      {
-        tone: 'teal',
-        index: '02',
-        title: '政务与公益宣导',
-        desc: '汇报材料、品牌手册、海报文案、新闻稿与讲话稿撰写，熟悉公文的语气分寸与合规边界。',
-        points: ['汇报材料', '新闻稿', '讲话稿']
-      },
-      {
-        tone: 'blush',
-        index: '03',
-        title: '脚本与视觉落地',
-        desc: '宣传片脚本、分镜与后期剪辑，平面物料设计与 AI 出图提效，一个人也能跟完全程。',
-        points: ['视频脚本', '剪辑成片', '平面设计']
-      }
-    ]
   },
 
   contact: {

@@ -1,42 +1,10 @@
 <template>
   <section id="about" class="section about">
     <div class="container">
-      <div class="about-grid">
-        <!-- 左栏：叙述 -->
-        <div class="about-main">
-          <span class="mono-label about-eyebrow reveal">{{ about.eyebrow }}</span>
-
-          <h2 class="section-title about-title reveal">
-            <span v-for="(line, i) in about.title.split('\n')" :key="i" class="line">{{ line }}</span>
-          </h2>
-
-          <div class="about-copy reveal">
-            <p v-for="(p, i) in about.paragraphs" :key="i" class="body-text">{{ p }}</p>
-          </div>
-
-          <ul class="about-tags reveal">
-            <li v-for="t in about.tags" :key="t" class="tag">{{ t }}</li>
-          </ul>
-        </div>
-
-        <!-- 右栏：便签卡，同列只保留一张糖果色卡面 -->
-        <aside class="about-side">
-          <div
-            v-for="(note, i) in about.notes"
-            :key="note.title"
-            :class="['note-card', note.tone === 'mint' ? 'note-mint' : 'note-cream', 'reveal']"
-            :style="{ transitionDelay: `${i * 90}ms` }"
-          >
-            <h3 class="note-title">{{ note.title }}</h3>
-            <ul class="note-list">
-              <li v-for="item in note.items" :key="item">
-                <span class="dot" aria-hidden="true" />
-                {{ item }}
-              </li>
-            </ul>
-          </div>
-        </aside>
-      </div>
+      <!-- 方向标签 -->
+      <ul class="about-tags reveal">
+        <li v-for="t in about.tags" :key="t" class="tag">{{ t }}</li>
+      </ul>
 
       <!-- 数字条 -->
       <ul class="about-stats reveal">
@@ -58,81 +26,20 @@ const { about } = site
 <style scoped>
 .about {
   background-color: var(--color-cream-paper);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.85fr;
-  gap: var(--spacing-64);
-  align-items: start;
-}
-
-/* ---------- 左栏 ---------- */
-.about-eyebrow {
-  display: block;
-  color: var(--color-pencil-gray);
-  margin-bottom: var(--spacing-16);
-}
-
-.about-title {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: var(--spacing-32);
-}
-
-.about-title .line {
-  display: block;
-}
-
-.about-copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-24);
-  max-width: 620px;
+  padding: var(--spacing-48) 0 var(--spacing-96);
 }
 
 .about-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: var(--spacing-32);
+  gap: 12px;
 }
 
-/* ---------- 右栏便签 ---------- */
-.about-side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-24);
-}
-
-.note-title {
-  font-family: var(--font-inter);
-  font-size: var(--text-body-lg);
-  font-weight: var(--font-weight-semibold);
-  margin-bottom: var(--spacing-16);
-}
-
-.note-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.note-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: var(--text-body-sm);
-  line-height: 1.55;
-}
-
-.dot {
-  flex-shrink: 0;
-  width: 6px;
-  height: 6px;
-  margin-top: 8px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-forest-ink);
+/* 标签比全局 .tag 大一号，做视觉锚点 */
+.about-tags .tag {
+  padding: 9px 18px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
 }
 
 /* ---------- 数字条 ---------- */
@@ -140,7 +47,7 @@ const { about } = site
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-16);
-  margin-top: var(--spacing-80);
+  margin-top: var(--spacing-48);
   padding-top: var(--spacing-40);
   border-top: 1px solid var(--color-pencil-gray);
 }
@@ -167,12 +74,8 @@ const { about } = site
 }
 
 @media (max-width: 900px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-48);
-  }
   .about-stats {
-    margin-top: var(--spacing-48);
+    margin-top: var(--spacing-40);
   }
 }
 

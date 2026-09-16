@@ -1,14 +1,6 @@
 <template>
   <section id="works" class="section works">
     <div class="container">
-      <header class="works-head reveal">
-        <span class="mono-label works-eyebrow">{{ works.eyebrow }}</span>
-        <h2 class="section-title">
-          <span v-for="(line, i) in works.title.split('\n')" :key="i" class="line">{{ line }}</span>
-        </h2>
-        <p class="lede works-lede">{{ works.lede }}</p>
-      </header>
-
       <!-- ---------- 两个作品集 ---------- -->
       <div v-for="c in works.collections" :key="c.id" class="collection reveal">
         <header class="collection-head">
@@ -184,23 +176,6 @@ onUnmounted(() => {
 .works {
   background-color: var(--color-cream-paper);
   border-top: 1px solid var(--color-whisper-gray);
-}
-
-.works-head {
-  max-width: 680px;
-  margin-bottom: var(--spacing-64);
-}
-
-.works-eyebrow {
-  display: block;
-  color: var(--color-pencil-gray);
-  margin-bottom: var(--spacing-16);
-}
-
-.works-lede {
-  margin-top: var(--spacing-16);
-  font-size: var(--text-body);
-  max-width: 560px;
 }
 
 /* ---------- 作品集分组 ---------- */

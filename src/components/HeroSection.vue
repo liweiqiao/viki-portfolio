@@ -43,29 +43,16 @@
         {{ hero.eyebrow }}
       </span>
 
-      <!-- 展示级标题，第二行荧光笔涂抹 -->
+      <!-- 展示级标题：站名即主张，末尾三字荧光笔涂抹 -->
       <h1 class="display-cn hero-title reveal">
-        <span class="line">{{ hero.headlineTop }}</span>
-        <span class="line"><span class="hl">{{ hero.headlineHighlight }}</span></span>
+        <span class="line">{{ hero.headlineLead }}<span class="hl">{{ hero.headlineHighlight }}</span></span>
       </h1>
-
-      <p class="lede hero-lede reveal">{{ hero.lede }}</p>
 
       <div class="hero-cta reveal">
         <a class="btn btn-primary" :href="hero.primaryCta.href">
           <span class="arrow" aria-hidden="true">→</span>{{ hero.primaryCta.label }}
         </a>
         <a class="btn btn-ghost" :href="hero.secondaryCta.href">{{ hero.secondaryCta.label }}</a>
-      </div>
-
-      <p class="hero-reassure reveal">{{ hero.reassure }}</p>
-
-      <!-- 发布平台条 -->
-      <div class="hero-platforms reveal">
-        <span class="platforms-label">{{ hero.platformsLabel }}</span>
-        <ul class="platforms">
-          <li v-for="p in hero.platforms" :key="p">{{ p }}</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -80,7 +67,7 @@ const { hero } = site
 <style scoped>
 .hero {
   position: relative;
-  padding: 210px 0 120px;
+  padding: 200px 0 104px;
   overflow: hidden;
 }
 
@@ -91,7 +78,7 @@ const { hero } = site
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--spacing-24);
+  gap: var(--spacing-32);
 }
 
 /* ---------- 装饰定位 ---------- */
@@ -126,12 +113,6 @@ const { hero } = site
   display: block;
 }
 
-.hero-lede {
-  margin-top: var(--spacing-8);
-  max-width: 600px;
-  color: var(--color-forest-ink);
-}
-
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -139,42 +120,6 @@ const { hero } = site
   justify-content: center;
   gap: var(--spacing-16);
   margin-top: var(--spacing-16);
-}
-
-.hero-reassure {
-  font-size: var(--text-caption);
-  color: var(--color-pencil-gray);
-}
-
-/* ---------- 平台条 ---------- */
-.hero-platforms {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-24);
-  margin-top: var(--spacing-24);
-  padding-top: var(--spacing-32);
-  border-top: 1px solid var(--color-whisper-gray);
-}
-
-.platforms-label {
-  font-size: 12px;
-  color: var(--color-pencil-gray);
-}
-
-.platforms {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-24);
-}
-
-.platforms li {
-  font-size: var(--text-caption);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-forest-ink);
-  opacity: 0.55;
 }
 
 @media (max-width: 1024px) {
@@ -190,12 +135,6 @@ const { hero } = site
 @media (max-width: 768px) {
   .hero {
     padding: 150px 0 72px;
-  }
-  .hero-platforms {
-    gap: var(--spacing-16);
-  }
-  .platforms {
-    gap: var(--spacing-16);
   }
   .sketch-wave {
     width: 180px;
