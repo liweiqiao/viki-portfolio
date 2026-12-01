@@ -34,16 +34,16 @@
               </span>
 
               <span class="mono-label jot-figs">{{ item.date }} · {{ item.figures }}</span>
-              <span class="jot-hover mono-label">去小红书看 <span aria-hidden="true">→</span></span>
+              <span class="jot-hover mono-label">{{ ui.thoughts.view }} <span aria-hidden="true">→</span></span>
             </span>
 
             <span class="jot-body">
               <span class="jot-title">{{ item.title }}</span>
               <span class="jot-excerpt">{{ item.excerpt }}</span>
               <span class="mono-label jot-foot">
-                <span>赞 {{ item.like }}</span>
+                <span>{{ ui.thoughts.like }} {{ item.like }}</span>
                 <span aria-hidden="true">·</span>
-                <span>收藏 {{ item.saved }}</span>
+                <span>{{ ui.thoughts.saved }} {{ item.saved }}</span>
               </span>
             </span>
           </a>
@@ -54,7 +54,7 @@
 </template>
 
 <script setup>
-import { site } from '../data/content.js'
+import { site, ui } from '../data/content.js'
 
 const { thoughts } = site
 </script>

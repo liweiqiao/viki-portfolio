@@ -9,7 +9,7 @@
         </div>
       </div>
 
-      <nav class="footer-nav" aria-label="页脚导航">
+      <nav class="footer-nav" :aria-label="ui.footerNavAria">
         <a v-for="item in nav" :key="item.href" :href="item.href">{{ item.label }}</a>
       </nav>
 
@@ -19,7 +19,7 @@
 </template>
 
 <script setup>
-import { site } from '../data/content.js'
+import { site, ui } from '../data/content.js'
 
 const { brand, nav, footer } = site
 </script>

@@ -5,7 +5,7 @@
       <div v-for="c in works.collections" :key="c.id" class="collection reveal">
         <header class="collection-head">
           <div class="collection-heading">
-            <span class="mono-label collection-index">{{ c.index }} / 作品集</span>
+            <span class="mono-label collection-index">{{ c.index }} {{ ui.collection.indexSuffix }}</span>
             <h3 class="collection-title">{{ c.label }}</h3>
             <span class="mono-label collection-meta">{{ c.meta }}</span>
             <p class="collection-desc">{{ c.desc }}</p>
@@ -16,10 +16,10 @@
 
           <!-- 二维码托盘：想扫原版作品集的人扫这个 -->
           <aside class="qr-panel">
-            <img class="qr-img" :src="c.qr" :alt="`${c.label}二维码`" loading="lazy" />
-            <span class="mono-label qr-hint">扫码看原版</span>
+            <img class="qr-img" :src="c.qr" :alt="`${c.label} QR code`" loading="lazy" />
+            <span class="mono-label qr-hint">{{ ui.qrPanel.hint }}</span>
             <a class="qr-link mono-label" :href="c.href" target="_blank" rel="noopener noreferrer">
-              或点这里打开 <span aria-hidden="true">→</span>
+              {{ ui.qrPanel.link }} <span aria-hidden="true">→</span>
             </a>
           </aside>
         </header>
@@ -36,9 +36,9 @@
               <span class="work-cover doc-cover">
                 <span class="doc-head" aria-hidden="true"></span>
                 <span class="mono-label doc-kind">{{ item.kind }}</span>
-                <span class="doc-glyph" aria-hidden="true">文</span>
+                <span class="doc-glyph" aria-hidden="true">{{ ui.workCard.docGlyph }}</span>
                 <span v-if="item.file" class="mono-label doc-ext">{{ item.file.split('.').pop().toUpperCase() }}</span>
-                <span class="doc-hover mono-label">读全文 <span aria-hidden="true">→</span></span>
+                <span class="doc-hover mono-label">{{ ui.workCard.readFull }} <span aria-hidden="true">→</span></span>
               </span>
               <span class="work-body">
                 <span class="work-title">{{ item.title }}</span>
@@ -57,7 +57,7 @@
             >
               <span class="work-cover">
                 <img :src="item.cover" :alt="item.title" loading="lazy" />
-                <span class="doc-hover mono-label">阅读原文 <span aria-hidden="true">→</span></span>
+                <span class="doc-hover mono-label">{{ ui.workCard.readOriginal }} <span aria-hidden="true">→</span></span>
               </span>
               <span class="work-body">
                 <span class="mono-label work-tag">{{ item.tag }}</span>
@@ -92,7 +92,7 @@
               ></video>
 
               <div v-else class="video-placeholder">
-                <span class="video-badge mono-label">待补充</span>
+                <span class="video-badge mono-label">{{ ui.video.pending }}</span>
                 <span class="video-plus" aria-hidden="true">+</span>
                 <span class="video-hint">{{ s.hint }}</span>
               </div>
@@ -109,7 +109,7 @@
     <Teleport to="body">
       <div v-if="reading" class="reader" role="dialog" aria-modal="true" @click.self="closeDoc">
         <article class="reader-card">
-          <button class="reader-close" type="button" aria-label="关闭" @click="closeDoc">✕</button>
+          <button class="reader-close" type="button" :aria-label="ui.reader.close" @click="closeDoc">✕</button>
 
           <header class="reader-head">
             <span class="mono-label reader-kind">{{ reading.kind }} · {{ reading.collection }}</span>
@@ -122,7 +122,7 @@
           </div>
 
           <footer class="reader-foot">
-            <span class="mono-label">原文：{{ reading.file || '心辅站项目文稿' }}</span>
+            <span class="mono-label">{{ ui.reader.source }}：{{ reading.file || ui.reader.sourceFallback }}</span>
             <a
               v-if="reading.href"
               class="reader-dl mono-label"
@@ -130,7 +130,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              下载原件 <span aria-hidden="true">→</span>
+              {{ ui.reader.download }} <span aria-hidden="true">→</span>
             </a>
           </footer>
         </article>
@@ -141,7 +141,7 @@
 
 <script setup>
 import { ref, watch, onUnmounted } from 'vue'
-import { site } from '../data/content.js'
+import { site, ui } from '../data/content.js'
 
 const { works } = site
 

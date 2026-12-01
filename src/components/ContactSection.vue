@@ -33,7 +33,7 @@
 
         <ul class="contact-meta">
           <li>
-            <span class="mono-label">Email</span>
+            <span class="mono-label">{{ ui.contact.email }}</span>
             <span class="meta-value">{{ contact.email }}</span>
           </li>
           <li>
@@ -47,7 +47,7 @@
 </template>
 
 <script setup>
-import { site } from '../data/content.js'
+import { site, ui } from '../data/content.js'
 
 const { contact } = site
 </script>

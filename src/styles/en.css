@@ -1,0 +1,22 @@
+/**
+ * English-entry adjustments — the visual system is shared with the Chinese
+ * site; only the display-typeface mapping differs here.
+ */
+
+/* Display headings: the zh site maps .display-cn/.section-title to Noto Sans SC
+   900 to match Bricolage's chunky mass. For English, route those same classes
+   to Bricolage Grotesque 800 so hero/collection/thoughts headings keep the
+   intended sticker-display feel. */
+.display-cn,
+.section-title,
+.title-cn {
+  font-family: var(--font-bricolage-grotesque);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--tracking-display);
+}
+
+/* Slightly relax the oversized hero line so long English words don't clip on
+   narrow viewports. */
+.hero-title {
+  overflow-wrap: anywhere;
+}

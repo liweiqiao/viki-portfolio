@@ -2,7 +2,7 @@
   <header class="nav-wrap">
     <nav class="nav">
       <!-- Logo Mark：40×40 黄色方块 + 手写感 monogram + Inter 700 wordmark -->
-      <a class="logo" href="#top" aria-label="回到顶部">
+      <a class="logo" href="#top" :aria-label="ui.navAria.backToTop">
         <span class="logo-mark" aria-hidden="true">{{ brand.monogram }}</span>
         <span class="logo-word">{{ brand.name }}</span>
       </a>
@@ -14,9 +14,12 @@
       </ul>
 
       <div class="nav-actions">
-        <a class="btn btn-outline" href="#contact">聊聊合作</a>
+        <a class="lang-switch mono-label" :href="ui.langSwitch.href" :lang="lang === 'en' ? 'zh-CN' : 'en'">
+          {{ ui.langSwitch.label }}
+        </a>
+        <a class="btn btn-outline" href="#contact">{{ ui.navButtons.contact }}</a>
         <a class="btn btn-primary btn-sm" href="#works">
-          <span class="arrow" aria-hidden="true">→</span>看作品
+          <span class="arrow" aria-hidden="true">→</span>{{ ui.navButtons.works }}
         </a>
       </div>
 
@@ -25,7 +28,7 @@
         type="button"
         :aria-expanded="String(open)"
         aria-controls="mobile-menu"
-        aria-label="打开导航菜单"
+        :aria-label="ui.navAria.openMenu"
         @click="open = !open"
       >
         <span :class="['bar', { 'bar-open': open }]" />
@@ -44,8 +47,11 @@
         >
           {{ item.label }}
         </a>
+        <a class="lang-switch panel-lang mono-label" :href="ui.langSwitch.href" @click="open = false">
+          {{ ui.langSwitch.label }}
+        </a>
         <a class="btn btn-primary btn-sm panel-cta" href="#contact" @click="open = false">
-          <span class="arrow" aria-hidden="true">→</span>聊聊合作
+          <span class="arrow" aria-hidden="true">→</span>{{ ui.navButtons.contact }}
         </a>
       </div>
     </transition>
@@ -54,7 +60,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { site } from '../data/content.js'
+import { site, ui, lang } from '../data/content.js'
 
 const { brand, nav } = site
 const open = ref(false)
@@ -160,6 +166,22 @@ const open = ref(false)
   flex-shrink: 0;
 }
 
+/* 语言切换：描边胶囊，与 outline 按钮同族但更轻 */
+.lang-switch {
+  padding: 7px 13px;
+  border: 1px solid var(--color-pencil-gray);
+  border-radius: var(--radius-tags);
+  color: var(--color-forest-ink);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.lang-switch:hover {
+  border-color: var(--color-forest-ink);
+  background-color: var(--color-highlighter-yellow);
+}
+
 /* ---------- 移动端汉堡 ---------- */
 .nav-toggle {
   display: none;
@@ -217,6 +239,13 @@ const open = ref(false)
 .panel-cta {
   margin-top: 8px;
   justify-content: center;
+}
+
+.panel-lang {
+  margin-top: 4px;
+  padding: 12px 16px;
+  text-align: center;
+  color: var(--color-pencil-gray);
 }
 
 .drop-enter-active,
