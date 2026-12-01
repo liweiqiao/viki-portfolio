@@ -25,7 +25,10 @@ export function useReveal() {
           }
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+      // threshold 必须为 0：01 作品集整块在窄视口下高达 5000px+，
+      // 可见比例上限（视口高/块高）会低于任何正阈值，块将永远无法触发入场。
+      // 「别太早出现」的观感由 rootMargin 的 -60px 底边距保证。
+      { threshold: 0, rootMargin: '0px 0px -60px 0px' }
     )
 
     targets.forEach((el) => observer.observe(el))
