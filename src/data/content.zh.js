@@ -54,7 +54,7 @@ export const site = {
         tags: ['双微文案', '话题创意', '商业推广'],
         qr: media.qrInternet,
         href: 'https://v.xiumius.cn/board/v5/3Pchj/231423583',
-        platform: '公众号 / 今日头条',
+        platform: '微信公众号',
         items: [
           {
             id: 'w04',
@@ -143,30 +143,6 @@ export const site = {
             from: '微信公众号',
             href: 'https://mp.weixin.qq.com/s/lW6JZzrp2MAsl54xPacBQg',
             cover: media.w12
-          },
-          {
-            id: 'w13',
-            title: '求放过！再喂宝宝吃这样的海鲜辅食，只会营养不良甚至危害健康',
-            tag: '母婴科普',
-            from: '今日头条',
-            href: 'https://www.toutiao.com/i6854062938907804173/',
-            cover: media.w13
-          },
-          {
-            id: 'w14',
-            title: '为什么美国要和中国抢南海？战略之外，先问问这群渔民答不答应',
-            tag: '热点评论',
-            from: '今日头条',
-            href: 'https://www.toutiao.com/i6854749364242514444/',
-            cover: media.w14
-          },
-          {
-            id: 'w15',
-            title: '开海了！看过海南渔港码头的这些海鲜，北方人感慨不在同一个世界',
-            tag: '美食 · 地域',
-            from: '今日头条',
-            href: 'https://www.toutiao.com/i6861780092905849348/',
-            cover: media.w15
           }
         ]
       },

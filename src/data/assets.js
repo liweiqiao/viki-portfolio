@@ -17,9 +17,6 @@ import w09 from '../assets/works/internet/w09.webp'
 import w10 from '../assets/works/internet/w10.webp'
 import w11 from '../assets/works/internet/w11.webp'
 import w12 from '../assets/works/internet/w12.webp'
-import w13 from '../assets/works/internet/w13.webp'
-import w14 from '../assets/works/internet/w14.webp'
-import w15 from '../assets/works/internet/w15.webp'
 
 // 视频封面（取自成片首帧；竖版素材做了模糊补边）
 import pv1 from '../assets/works/video/v1.webp'
@@ -45,9 +42,6 @@ export const media = {
   w10,
   w11,
   w12,
-  w13,
-  w14,
-  w15,
   pv1,
   pv2,
   pv3,

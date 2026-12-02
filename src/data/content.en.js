@@ -58,7 +58,7 @@ export const site = {
         tags: ['Social Media Copy', 'Campaign Ideas', 'Brand Promotion'],
         qr: media.qrInternet,
         href: 'https://v.xiumius.cn/board/v5/3Pchj/231423583',
-        platform: 'WeChat / Toutiao',
+        platform: 'WeChat Official Account',
         items: [
           {
             id: 'w04',
@@ -147,30 +147,6 @@ export const site = {
             from: 'WeChat Official Account',
             href: 'https://mp.weixin.qq.com/s/lW6JZzrp2MAsl54xPacBQg',
             cover: media.w12
-          },
-          {
-            id: 'w13',
-            title: 'Stop Feeding Babies Seafood Like This — Malnutrition and Worse',
-            tag: 'Parenting Science',
-            from: 'Toutiao',
-            href: 'https://www.toutiao.com/i6854062938907804173/',
-            cover: media.w13
-          },
-          {
-            id: 'w14',
-            title: 'Why Does the US Contend With China Over the South China Sea? Ask the Fishermen First',
-            tag: 'News Commentary',
-            from: 'Toutiao',
-            href: 'https://www.toutiao.com/i6854749364242514444/',
-            cover: media.w14
-          },
-          {
-            id: 'w15',
-            title: 'Fishing Season Opens! Hainan Harbor Seafood That Feels Like Another World Up North',
-            tag: 'Food · Regional Feature',
-            from: 'Toutiao',
-            href: 'https://www.toutiao.com/i6861780092905849348/',
-            cover: media.w15
           }
         ]
       },
